@@ -117,3 +117,73 @@ The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine`
 <br>
 
 
+# Views 
+
+There are prebuild Fragments and Layouts to integrate a full interaction flow from displaying a Coupon, to activating it with the identification form up to displaying a ticket and inspect it.
+
+<br>
+
+## Mobilitybox Card Layout
+
+To show a coupon or ticket in your app, for example in a RecyclerView, you can use the `mobilitybox_ticket_card` layout and change the attributes how you like it. 
+Following options you can change:
+
+```kotlin
+findViewById<TextView>(R.id.titleTextView) // title of ticket, coupon (.text, .setTextColor())
+findViewById<TextView>(R.id.descriptionTextView) // description of ticket, coupon (.text, .setTextColor())
+findViewById<TextView>(R.id.imageButtonTextView) // action button of ticket, coupon (.text, .setTextColor(), .backgroundTintList)
+findViewById<TextView>(R.id.addedAtText) // text for when card was added (.text, .setTextColor())
+```
+
+<br>
+
+## Mobilitybox Bottom Sheet Fragment
+
+The `MobilityboxBottomSheetFragment` is a wrapper around the `MobilityboxIdentificationFragment` and `MobilityboxTicketInspectionFragment`. It shows a Bottom sheet when opened. It gets initialized with a `MobilityboxCoupon` or a `MobilityboxTicket` and optional `ticketElementId` referencing the passed object.
+
+
+
+
+```kotlin
+import com.vesputi.mobilitybox_ticketing_android.models.*
+import com.vesputi.mobilitybox_ticketing_android.views.MobilityboxBottomSheetFragment
+
+var coupon: MobilityboxCoupon
+var ticket: MobilityboxTicket
+
+// ...
+
+var couponBottomSheet = MobilityboxBottomSheetFragment.newInstance(coupon, coupon.id)
+couponBottomSheet(supportFragmentManager, "Identification View")
+supportFragmentManager
+    .setFragmentResultListener("activateCoupon", this) { requestKey, bundle ->
+        val ticketCode = bundle.getParcelable("ticketCode") as MobilityboxTicketCode?
+        val oldTicketElementId = bundle.getString("ticketElementId") // passed coupon id
+        if (ticketCode != null) {
+            // do things with ticketCode, f.e. fetch ticket
+        }
+    }
+
+// ...
+
+var ticketBottomSheet = MobilityboxBottomSheetFragment.newInstance(ticket, ticket.id)
+ticketBottomSheet(supportFragmentManager, "Ticket Inspection View")
+
+```
+
+<br>
+
+## Mobilitybox Identification Fragment
+
+The `MobilityboxIdentificationFragment` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
+
+You have to pass a `MobilityboxCoupon` and configure a callback function, which is called when the activate button is pressed. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
+
+This Fragment is mainly used by the `MobilityboxBottomSheetFragment`
+<br>
+
+## Mobilitybox Ticket Inspection Fragment
+
+With the `MobilityboxTicketInspectionFragment` you can inspect a Ticket and display all information needed to show in front of ticket inspector. You need to pass a MobilityboxTicket.
+
+<br>
