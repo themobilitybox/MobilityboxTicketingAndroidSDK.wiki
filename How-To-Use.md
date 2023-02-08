@@ -12,7 +12,7 @@ import com.vesputi.mobilitybox_ticketing_android.models.*
 
 Mobilitybox.setup(getSharedPreferences("MobilityboxStore", Context.MODE_PRIVATE))
 // or: 
-Mobilitybox.setup(getSharedPreferences("MobilityboxStore", Context.MODE_PRIVATE), MobilityboxApi.MobilityboxApiConfig("https://api.themobilitybox.com/v2"))
+Mobilitybox.setup(getSharedPreferences("MobilityboxStore", Context.MODE_PRIVATE), MobilityboxApi.MobilityboxApiConfig("https://api.themobilitybox.com/v3"))
 
 ```
 
@@ -59,6 +59,8 @@ You can activate a Coupon by calling the activate function.
 
 `MobilityboxCoupon.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> (Unit))`
 
+Optionally you can also pass the `activationStartDateTime: Date` to specify the time when the ticket should be valid from.
+
 <br>
 
 ## Mobilitybox Ticket
@@ -100,6 +102,14 @@ MobilityboxTicketCode("mobilitybox-ticket-abcdef").fetchTicket({ fetchedTicket -
 }
 ```
 
+#### Ticket Validity
+
+With MobilityboxTicket.validity() -> MobilityboxTicketValidity you can check which status the ticket has. There are 3 states:
+
+* `MobilityboxTicketValidity.FUTURE`: when the ticket is validity starts in the future
+* `MobilityboxTicketValidity.VALID`: when the ticket is currently valid
+* `MobilityboxTicketValidity.EXPIRED`: when the ticket is expired and not valid anymore
+
 <br>
 
 ## Mobilitybox Identification Medium
@@ -116,6 +126,13 @@ The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine`
 
 <br>
 
+## Subscriptions
+
+When the `MobilityboxCoupon` belongs to a subscribable product, the Coupon contains a `subscription: MobilityboxSubscription` attribute. The activated Ticket can then be reactivated if the subscription was reordered with the Mobilitybox API. When the reactivation is successful it will return a MobilityboxTicketCode, similar to the coupon activate function.
+
+`MobilityboxCouponCode.reactivate(completion: (ticketCode: MobilityboxTicketCode) -> (Unit), failure: ((error: MobilityboxError?) -> (Unit))? = null)`
+
+<br>
 
 # Views 
 
@@ -177,7 +194,7 @@ ticketBottomSheet(supportFragmentManager, "Ticket Inspection View")
 
 The `MobilityboxIdentificationFragment` shows a form where it asks for the minimal amount of user personal information needed in that region to get the ticket. Often there is a selection of multiple options. 
 
-You have to pass a `MobilityboxCoupon` and configure a callback function, which is called when the activate button is pressed. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
+You have to pass a `MobilityboxCoupon` and configure a callback function, which is called when the activate button is pressed. Optionally you can pass the activationStartDateTime which specify when the ticket should be valid from. After this action the coupon will be activated in the background and a `MobilityboxTicketCode` is received.
 
 This Fragment is mainly used by the `MobilityboxBottomSheetFragment`
 <br>
