@@ -15,4 +15,4 @@ Activate Coupons and display the ticket within your App.
 
 [Hot to Add Library](https://github.com/themobilitybox/MobilityboxTicketingAndroidSDK/wiki/How-To-Add-Library) to your Project
 
-[How To Use](https://github.com/vesputi/MobilityboxTicketingAndroidSDK/wiki/How-To-Use)
+[How To Use](https://github.com/themobilitybox/MobilityboxTicketingAndroidSDK/wiki/How-To-Use)
