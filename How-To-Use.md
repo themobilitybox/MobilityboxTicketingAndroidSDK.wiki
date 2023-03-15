@@ -61,6 +61,10 @@ You can activate a Coupon by calling the activate function.
 
 Optionally you can also pass the `activationStartDateTime: Date` to specify the time when the ticket should be valid from.
 
+And optionally with a failure callback
+
+`MobilityboxCoupon.activate(identificationMedium: MobilityboxIdentificationMedium, completion: (MobilityboxTicketCode) -> (Unit), activationStartDateTime: Date? = null, failure: ((error: MobilityboxError) -> Unit)? = null)`
+
 <br>
 
 ## Mobilitybox Ticket
@@ -130,7 +134,7 @@ The `MobilityboxIdentificationViewEngine` and `MobilityboxTicketRenderingEngine`
 
 When the `MobilityboxCoupon` belongs to a subscribable product, the Coupon contains a `subscription: MobilityboxSubscription` attribute. The activated Ticket can then be reactivated if the subscription was reordered with the Mobilitybox API. When the reactivation is successful it will return a MobilityboxTicketCode, similar to the coupon activate function.
 
-`MobilityboxCouponCode.reactivate(completion: (ticketCode: MobilityboxTicketCode) -> (Unit), failure: ((error: MobilityboxError?) -> (Unit))? = null)`
+`MobilityboxTicket.reactivate(completion: (ticketCode: MobilityboxTicketCode) -> (Unit), failure: ((error: MobilityboxError?) -> (Unit))? = null)`
 
 <br>
 
@@ -160,7 +164,6 @@ The `MobilityboxBottomSheetFragment` is a wrapper around the `MobilityboxIdentif
 
 
 
-
 ```kotlin
 import com.vesputi.mobilitybox_ticketing_android.models.*
 import com.vesputi.mobilitybox_ticketing_android.views.MobilityboxBottomSheetFragment
@@ -180,7 +183,10 @@ supportFragmentManager
             // do things with ticketCode, f.e. fetch ticket
         }
     }
-
+supportFragmentManager
+    .setFragmentResultListener("activateCouponFailure", this) { requestKey, bundle ->
+        // handle error while activating coupon
+    }
 // ...
 
 var ticketBottomSheet = MobilityboxBottomSheetFragment.newInstance(ticket, ticket.id)
