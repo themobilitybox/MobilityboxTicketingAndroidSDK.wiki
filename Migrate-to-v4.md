@@ -11,9 +11,9 @@ Mobilitybox.setup(getSharedPreferences("MobilityboxStore", Context.MODE_PRIVATE)
 ## Attribute changes and additions
 
 ```kotlin
-MobilityboxCoupon.tariff_settings : JsonElement? // saved tariff settings for coupon
-MobilityboxCoupon.tariff_settings_valid : Boolean? // indicates if saved tariff settings are valid and coupon can be activated
-MobilityboxProduct.tariff_settings_schema = {...} // JSON-Schema 
+MobilityboxCoupon.tariff_settings: JsonElement? // saved tariff settings for coupon
+MobilityboxCoupon.tariff_settings_valid: Boolean? // indicates if saved tariff settings are valid and coupon can be activated
+MobilityboxProduct.tariff_settings_schema: JsonElement // JSON-Schema of the tariff settings
 MobilityboxSubscription.original_subscription_id: String? = "mobilitybox-subscription-uuid"
 MobilityboxSubscription.restored_subscription_id: String? = "mobilitybox-subscription-uuid"
 MobilityboxSubscription.subscription_reorderable: Boolean? // indicates if subscription can be reordered
